@@ -58,7 +58,7 @@ class AssetManagerTest extends UnitTestCase {
    */
   // @codingStandardsIgnoreLine
   public function testGetCKEditorVersion() {
-    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscoveryInterface');
+    $library_discovery = $this->createStub('Drupal\Core\Asset\LibraryDiscoveryInterface');
 
     $config_empty = $this->getMockBuilder('\Drupal\Core\Config\ImmutableConfig')
       ->disableOriginalConstructor()
@@ -129,7 +129,7 @@ class AssetManagerTest extends UnitTestCase {
     $test_extension = 'test.core';
 
     // Retrieve the version from the CKEditor plugins.
-    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscoveryInterface');
+    $library_discovery = $this->createStub('Drupal\Core\Asset\LibraryDiscoveryInterface');
     $config_set = $this->createMock('\Drupal\Core\Config\ImmutableConfig');
     $config_set->expects($this->once())
       ->method('get')
