@@ -100,7 +100,7 @@ class CKEditorMediaEmbedSettingsForm extends ConfigFormBase {
 
     $version = AssetManager::getCKEditorVersion($this->libraryDiscovery, $this->configFactory);
     if (!AssetManager::pluginsAreInstalled($version)) {
-      $this->messenger()->addWarning(_ckeditor_media_embed_get_install_instructions());
+      $this->messenger()->addWarning(AssetManager::getInstallInstructions());
       return [];
     }
 

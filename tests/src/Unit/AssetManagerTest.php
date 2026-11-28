@@ -4,13 +4,13 @@ namespace Drupal\Tests\ckeditor_media_embed\Unit;
 
 use Drupal\Tests\UnitTestCase;
 use Drupal\ckeditor_media_embed\AssetManager;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * Tests the asset manager.
- *
- * @group ckeditor_media_embed
  */
+#[Group('ckeditor_media_embed')]
 class AssetManagerTest extends UnitTestCase {
 
   /**
@@ -58,7 +58,7 @@ class AssetManagerTest extends UnitTestCase {
    */
   // @codingStandardsIgnoreLine
   public function testGetCKEditorVersion() {
-    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscovery');
+    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscoveryInterface');
 
     $config_empty = $this->getMockBuilder('\Drupal\Core\Config\ImmutableConfig')
       ->disableOriginalConstructor()
@@ -129,7 +129,7 @@ class AssetManagerTest extends UnitTestCase {
     $test_extension = 'test.core';
 
     // Retrieve the version from the CKEditor plugins.
-    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscovery');
+    $library_discovery = $this->createMock('Drupal\Core\Asset\LibraryDiscoveryInterface');
     $config_set = $this->createMock('\Drupal\Core\Config\ImmutableConfig');
     $config_set->expects($this->once())
       ->method('get')

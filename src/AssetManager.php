@@ -7,6 +7,9 @@ use Drupal\Core\Asset\Exception\InvalidLibraryFileException;
 use Drupal\Core\Asset\LibraryDiscoveryInterface;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Config\ConfigFactory;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\Url;
 
 /**
  * The AssetManager facade for managing CKEditor plugins.
@@ -275,6 +278,38 @@ class AssetManager {
   // @codingStandardsIgnoreLine
   public static function getCKEditorDevFullPackageName($version) {
     return self::$packagePrefix . '-' . $version;
+  }
+
+  /**
+   * Retrieve the install instructions message.
+   *
+   * @param bool $prefix
+   *   (Optional) Determine if the prefix should be prepended to the install
+   *   message. Defaults to true.
+   * @param bool $update
+   *   (Optional) Give the update instructions instead. Defaults to false.
+   *
+   * @return string|\Drupal\Component\Render\MarkupInterface
+   *   A safe string representation of the install instructions.
+   */
+  public static function getInstallInstructions($prefix = TRUE, $update = FALSE) {
+    $message_prefix = '';
+
+    if ($prefix) {
+      $message_prefix = new TranslatableMarkup('The required CKEditor plugs are missing.');
+    }
+
+    return Markup::create((string) new TranslatableMarkup('@prefix To :op the CKEditor plugins run <strong><code>drush ckeditor_media_embed::op</code></strong> if you have <a href=":drush" target="_blank">Drush</a> installed. Otherwise, please see the <a href=":project_page" target="_blank">installation instructions</a> on the page for additional :op methods.',
+      [
+        ':op' => $update ? 'update' : 'install',
+        ':drush' => Url::fromUri('https://drush.org/', ['absolute' => TRUE])->toString(),
+        ':project_page' => Url::fromUri('https://www.drupal.org/project/ckeditor_media_embed', [
+          'absolute' => TRUE,
+          'fragment' => 'ckeditor-media-embed--install',
+        ])->toString(),
+        '@prefix' => $message_prefix,
+      ]
+    ));
   }
 
 }

@@ -3,7 +3,6 @@
 namespace Drupal\ckeditor_media_embed\Command;
 
 use Drupal\ckeditor_media_embed\AssetManager;
-use Drupal\Core\Archiver\Tar;
 use Drupal\Core\Asset\LibraryDiscoveryInterface;
 use Drupal\Core\Config\ConfigFactory;
 use GuzzleHttp\Client;
@@ -154,8 +153,8 @@ class CliCommandWrapper {
     try {
       $this->downloadFile($package_url, $package_archive);
       if (is_file($package_archive)) {
-        $archive = new Tar($package_archive);
-        $archive->extract($package_directory);
+        $archive = new \PharData($package_archive);
+        $archive->extractTo($package_directory, NULL, TRUE);
         $command->getIo()->success(sprintf(
           $command->getMessage('success-downloading-package'), $this->packageVersion
         ));

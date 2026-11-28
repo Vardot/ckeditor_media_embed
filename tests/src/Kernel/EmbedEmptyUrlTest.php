@@ -54,7 +54,7 @@ class EmbedEmptyUrlTest extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  public function register(ContainerBuilder $container) {
+  public function register(ContainerBuilder $container): void {
     parent::register($container);
 
     // No responses are queued: any request the embed service tries to make
