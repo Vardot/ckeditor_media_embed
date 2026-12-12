@@ -150,7 +150,7 @@ class CKEditorMediaEmbedHooks implements ContainerInjectionInterface {
     foreach (AssetManager::getPlugins($packageVersion) as $plugin) {
       $libraries[$plugin] = [
         'dependencies' => [
-          'ckeditor5/ckeditor5',
+          'core/ckeditor5',
         ],
         'js' => [
           AssetManager::getCKEditorLibraryPluginPath() . $plugin . '/build/' . $plugin . '.js' => [
